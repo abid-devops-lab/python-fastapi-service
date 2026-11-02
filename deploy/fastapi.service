@@ -1,0 +1,22 @@
+[Unit]
+Description=FastAPI Application
+After=network.target
+Wants=network.target
+
+
+[Service]
+Type=simple
+User=abid
+WorkingDirectory=/home/abid/python-fastapi-service
+ExecStart=/home/abid/python-fastapi-service/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=-/home/abid/python-fastapi-service/app/.env
+StandardOutput=journal
+StandardError=journal
+ExecStop=/bin/kill -SIGTERM $MAINPID
+
+[Install]
+WantedBy=multi-user.target
+
+
