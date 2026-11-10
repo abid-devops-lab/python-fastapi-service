@@ -1,0 +1,21 @@
+[Unit]
+Description=FastAPI Application
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/python-fastapi-service
+RuntimeDirectory=fastapi
+UMask=0000
+ExecStart=/home/ubuntu/python-fastapi-service/.venv/bin/uvicorn app.main:app --uds /run/fastapi/fastapi.sock
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=-/home/ubuntu/python-fastapi-service/app/.env
+StandardOutput=journal
+StandardError=journal
+ExecStop=/bin/kill -SIGTERM $MAINPID
+
+[Install]
+WantedBy=multi-user.target
