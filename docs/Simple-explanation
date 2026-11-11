@@ -1,0 +1,26 @@
+python-fastapi-service/
+├── app/
+│   ├── __init__.py           # Marks app/ as a Python package
+│   ├── config.py             # Reads env variables (12-Factor App, Factor III)
+│   ├── logging_config.py     # Outputs logs in structured JSON format
+│   ├── middleware.py         # Injects X-Request-ID and logs request latency
+│   ├── main.py               # App entrypoint, lifespan startup/shutdown hooks
+│   ├── models/
+│   │   └── schemas.py        # Pydantic models for validation and response schemas
+│   └── routes/
+│       ├── health.py         # /health & /metrics endpoints (for load balancers)
+│       └── items.py          # CRUD REST API endpoints (/api/v1/items)
+├── tests/
+│   ├── conftest.py           # Test fixtures (provides clean test client per test)
+│   ├── test_health.py        # Tests /health status, version, request ID
+│   └── test_items.py         # Tests CRUD operations and input validation
+├── docs/
+│   └── ADR-001-build-tool.md # Architecture Decision Record documenting tool choices
+├── deploy/                   # Empty right now — YOU will write systemd & Nginx files here
+├── requirements.txt          # Production-only dependencies (FastAPI, Uvicorn, Pydantic)
+├── requirements-dev.txt      # Dev/test dependencies (Pytest, Ruff, HTTPX)
+├── .env.example              # Template documenting all environment variables
+├── .editorconfig             # Enforces consistent line endings and indentation
+├── .gitignore                # Prevents secrets (.env), .venv, and bytecode from git
+├── CHANGELOG.md              # Tracks release history
+└── README.md                 # Architecture diagrams and run instructions
