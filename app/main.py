@@ -8,6 +8,7 @@ Production patterns:
     so the request ID is available in access logs
   - CORS configured via environment (locked down in production)
 """
+
 import logging
 from contextlib import asynccontextmanager
 

@@ -5,6 +5,7 @@ Uses FastAPI's TestClient (backed by httpx) for integration testing.
 The test client does not start a real server — it calls the ASGI app
 directly in-process, making tests fast and deterministic.
 """
+
 import pytest
 from fastapi.testclient import TestClient
 

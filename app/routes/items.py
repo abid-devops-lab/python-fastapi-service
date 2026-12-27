@@ -10,6 +10,7 @@ Production patterns demonstrated:
   - Structured error responses
   - Idempotent GET, non-idempotent POST/PUT/DELETE
 """
+
 import logging
 
 from fastapi import APIRouter, HTTPException, status

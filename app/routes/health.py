@@ -11,6 +11,7 @@ Health check and metrics endpoints.
   In production, this would be a Prometheus-compatible /metrics endpoint
   (using prometheus_client library). Simplified here for learning.
 """
+
 import time
 
 from fastapi import APIRouter

@@ -7,18 +7,23 @@ Why Pydantic models matter in production:
   - Auto-generated OpenAPI/Swagger documentation
   - Prevents injection attacks by validating field types and constraints
 """
+
 from pydantic import BaseModel, Field
 
 
 class ItemCreate(BaseModel):
     """Request body for creating an item."""
+
     name: str = Field(..., min_length=1, max_length=100, examples=["Widget A"])
-    description: str = Field(default="", max_length=500, examples=["A production widget"])
+    description: str = Field(
+        default="", max_length=500, examples=["A production widget"]
+    )
     price: float = Field(..., gt=0, examples=[29.99])
 
 
 class ItemResponse(BaseModel):
     """Response body for an item."""
+
     id: int
     name: str
     description: str
@@ -27,6 +32,7 @@ class ItemResponse(BaseModel):
 
 class HealthResponse(BaseModel):
     """Response body for health check endpoint."""
+
     status: str = Field(examples=["healthy"])
     environment: str
     version: str
@@ -35,6 +41,7 @@ class HealthResponse(BaseModel):
 
 class MetricsResponse(BaseModel):
     """Response body for basic application metrics."""
+
     total_requests: int
     total_items: int
     uptime_seconds: float

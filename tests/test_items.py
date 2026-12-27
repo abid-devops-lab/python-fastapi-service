@@ -31,9 +31,7 @@ def test_get_item_not_found(client):
 
 def test_update_item(client):
     client.post("/api/v1/items", json={"name": "Old", "price": 1.0})
-    response = client.put(
-        "/api/v1/items/1", json={"name": "New", "price": 2.0}
-    )
+    response = client.put("/api/v1/items/1", json={"name": "New", "price": 2.0})
     assert response.status_code == 200
     assert response.json()["name"] == "New"
 

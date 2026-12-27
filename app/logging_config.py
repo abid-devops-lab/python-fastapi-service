@@ -7,6 +7,7 @@ Why JSON logs in production:
   - Enables filtering and alerting on structured fields (request_id, status_code, latency_ms)
   - Human-readable logs (plain text) are only for local development
 """
+
 import logging
 import json
 import sys
