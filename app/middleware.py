@@ -12,6 +12,7 @@ AccessLogMiddleware:
   Logs every request with method, path, status code, and latency.
   This is what appears in your monitoring dashboards and alerting.
 """
+
 import logging
 import time
 import uuid

@@ -8,6 +8,7 @@ In production, environment variables are injected by:
 
 Never hardcode secrets or environment-specific values in code.
 """
+
 from pydantic_settings import BaseSettings
 
 
