@@ -1,0 +1,79 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+    build-and-test:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps: 
+            - name: Checkout code
+              uses: actions/checkout@v4
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                    python-version: '3.12'
+                    cache: 'pip'
+            - name: Install dependencies
+              run: |
+                    python3 -m pip install --upgrade pip &&
+                    pip install -r requirements-dev.txt 
+            - name: Lint check
+              run:
+                   make lint
+            - name: Run tests with coverage
+              run: | 
+                    pytest -v \
+                    --junitxml=test-results.xml \
+                    --cov=app \
+                    --cov-report=term-missing \
+                    --cov-report=xml:coverage.xml \
+                    --cov-fail-under=80
+            - name: Upload test and coverage results
+              if: always()  
+              uses: actions/upload-artifact@v4
+              with:
+                    name: test-and-coverage-results
+                    path: |
+                      test-results.xml
+                      coverage.xml
+                    retention-days: 7
+                    
+            - name: Run build
+              
+              run:
+                    make build
+            - name: Upload build artifacts
+              
+              uses: actions/upload-artifact@v4
+              with:
+                    name: build-artifacts
+                    path: |
+                      dist/python-fastapi-service.tar.gz
+                    retention-days: 7 
+    secret-scan:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+              with:
+                    fetch-depth: 0
+            - name: Run secret scan
+              env:
+                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              uses: gitleaks/gitleaks-action@v2
+             
+
+                
+
+        
